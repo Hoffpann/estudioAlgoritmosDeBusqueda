@@ -52,8 +52,7 @@ class RutasInformadas:
         cerrados = set()
 
         while abiertos:
-            # TODO EJ1: Greedy debe ordenar SOLO por h(n), no por g(n).
-            # Corrige la expresión situada después de lambda.
+            # TODO 
             abiertos.sort(key=lambda dato:self.h[dato[0]])
 
             actual, camino, g = abiertos.pop(0)
@@ -86,8 +85,7 @@ class RutasInformadas:
         mejor_g = {self.inicio: 0}
 
         while abiertos:
-            # TODO EJ2A: A* debe ordenar por f(n) = g(n) + h(n).
-            # Corrige la expresión de prioridad (ahora usa solo h).
+            # TODO 
             abiertos.sort(key=lambda dato: self.h[dato[0]] + dato[2])
 
             actual, camino, g = abiertos.pop(0)
@@ -97,7 +95,7 @@ class RutasInformadas:
                 return camino, g
 
             for vecino, coste in self.grafo[actual]:
-                # TODO EJ2B: sumar a g el coste de recorrer la arista.
+                # TODO
                 nuevo_g = g + coste
 
                 if vecino not in mejor_g or nuevo_g < mejor_g[vecino]:
@@ -128,8 +126,7 @@ class RutasInformadas:
             if not vecinos:
                 break
 
-            # TODO EJ3A: elegir el vecino con MENOR heurística.
-            # Ahora se usa el primer vecino, aunque no sea el mejor.
+            # TODO 
             siguiente, coste = min(vecinos, key=lambda data: self.h[data[0]])
 
             # La condición de mejora estricta ya está implementada.
@@ -139,7 +136,7 @@ class RutasInformadas:
             actual = siguiente
             camino.append(actual)
 
-            # TODO EJ3B: acumular el coste del movimiento aceptado.
+            # TODO 
             coste_total += coste
 
         return camino, coste_total, actual == self.meta
@@ -165,17 +162,19 @@ class RutasInformadas:
         if not 0 <= r < 1:
             raise ValueError("r debe estar en [0, 1)")
 
-        # TODO EJ4A: Delta = energia_candidato - energia_actual.
-        delta = self.h[actual] - self.h[candidato]
+        # TODO 
+        delta = self.h[candidato] - self.h[actual]
 
         if delta <= 0:
             return True
 
-        # TODO EJ4B: P = exp(-Delta/T), usando la constante e de abajo.
-        # Elevar e a una potencia evita importar math.
-        probabilidad = 0.0
+        # TODO 
+        probabilidad = 2.718281828459045**(-delta/temperatura)
 
-        # TODO EJ4C: aceptar exactamente cuando r < probabilidad.
+        # TODO 
+        if r < probabilidad:
+            return True
+
         return False
     #-- fin EJ4 --#
 
