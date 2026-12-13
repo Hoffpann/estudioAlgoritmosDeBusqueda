@@ -54,7 +54,7 @@ class RutasInformadas:
         while abiertos:
             # TODO EJ1: Greedy debe ordenar SOLO por h(n), no por g(n).
             # Corrige la expresión situada después de lambda.
-            abiertos.sort(key=lambda dato: dato[2])
+            abiertos.sort(key=lambda dato:self.h[dato[0]])
 
             actual, camino, g = abiertos.pop(0)
             if actual in cerrados:
@@ -88,7 +88,7 @@ class RutasInformadas:
         while abiertos:
             # TODO EJ2A: A* debe ordenar por f(n) = g(n) + h(n).
             # Corrige la expresión de prioridad (ahora usa solo h).
-            abiertos.sort(key=lambda dato: self.h[dato[0]])
+            abiertos.sort(key=lambda dato: self.h[dato[0]] + dato[2])
 
             actual, camino, g = abiertos.pop(0)
             if g != mejor_g[actual]:
@@ -98,7 +98,7 @@ class RutasInformadas:
 
             for vecino, coste in self.grafo[actual]:
                 # TODO EJ2B: sumar a g el coste de recorrer la arista.
-                nuevo_g = g
+                nuevo_g = g + coste
 
                 if vecino not in mejor_g or nuevo_g < mejor_g[vecino]:
                     mejor_g[vecino] = nuevo_g
@@ -130,7 +130,7 @@ class RutasInformadas:
 
             # TODO EJ3A: elegir el vecino con MENOR heurística.
             # Ahora se usa el primer vecino, aunque no sea el mejor.
-            siguiente, coste = vecinos[0]
+            siguiente, coste = min(vecinos, key=lambda data: self.h[data[0]])
 
             # La condición de mejora estricta ya está implementada.
             if self.h[siguiente] >= self.h[actual]:
@@ -140,7 +140,7 @@ class RutasInformadas:
             camino.append(actual)
 
             # TODO EJ3B: acumular el coste del movimiento aceptado.
-            coste_total += 0
+            coste_total += coste
 
         return camino, coste_total, actual == self.meta
 
