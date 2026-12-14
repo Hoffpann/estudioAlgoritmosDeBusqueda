@@ -56,19 +56,18 @@ class BusquedaAdversarial:
         No debes modificar la generación de sucesores ni la recursión.
         """
         if n == 0:
-            # TODO EJ1A
-            return 0
-
+            if maximizando == True:
+                return + 1
+            else:   
+                return - 1
         valores = []
         for quitar in range(1, min(3, n) + 1):
             valores.append(self.minimax_nim(n - quitar, not maximizando))
 
         if maximizando:
-            # TODO EJ1B
-            return valores[0]
+            return max(valores)
         else:
-            # TODO EJ1C
-            return valores[0]
+            return min(valores)
     #-- fin EJ1 --#
 
     def contar_lineas_posibles(self, tablero, jugador):
@@ -91,14 +90,9 @@ class BusquedaAdversarial:
         La función contar_lineas_posibles() ya está completa.
 
         """
-        # TODO EJ2A: líneas posibles para X
-        posibles_x = 0
-
-        # TODO EJ2B: líneas posibles para O
-        posibles_o = 0
-
-        # TODO EJ2C: valor de la heurística
-        return 0
+        posibles_x = self.contar_lineas_posibles(tablero, 'X')
+        posibles_o = self.contar_lineas_posibles(tablero, 'O')
+        return posibles_x - posibles_o
     #-- fin EJ2 --#
 
     #-- ini EJ3 --#
