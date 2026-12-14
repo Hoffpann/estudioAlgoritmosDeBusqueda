@@ -98,6 +98,7 @@ class BusquedaAdversarial:
     #-- ini EJ3 --#
     def minimax_limitado(self, tablero, profundidad, limite, maximizando):
         """
+
         EJERCICIO 3 — MINIMAX CON HORIZONTE LIMITADO (1,50 puntos)
 
         1) Si el juego terminó, devolver su utilidad REAL (+100/-100/0).
@@ -109,13 +110,12 @@ class BusquedaAdversarial:
         El código de sucesores está completo; corrige las líneas TODO.
         """
         utilidad = self.utilidad_terminal(tablero)
-        # TODO EJ3A: reconocer un estado terminal
-        if utilidad:
+        if utilidad == 100 or utilidad == -100 or utilidad == 0:
             return utilidad
 
         if profundidad >= limite:
             # TODO EJ3B: valor en el horizonte
-            return 0
+            return self.h(tablero)
 
         valores = []
         ficha = "X" if maximizando else "O"
@@ -127,11 +127,9 @@ class BusquedaAdversarial:
             ))
 
         if maximizando:
-            # TODO EJ3C
-            return valores[0]
+            return max(valores)
         else:
-            # TODO EJ3D
-            return valores[0]
+            return min(valores)
     #-- fin EJ3 --#
 
     #-- ini EJ4 --#
@@ -159,15 +157,12 @@ class BusquedaAdversarial:
             valor = self.alfa_beta(hijo, not maximizando, alpha, beta, contador)
             if maximizando:
                 mejor = max(mejor, valor)
-                # TODO EJ4A: actualizar alpha
-                alpha = alpha
+                alpha = max(alpha,mejor)
             else:
                 mejor = min(mejor, valor)
-                # TODO EJ4B: actualizar beta
-                beta = beta
+                beta = min(beta,mejor)
 
-            # TODO EJ4C: condición de poda
-            if False:
+            if beta <= alpha:
                 if contador is not None:
                     contador["podas"] += len(arbol) - indice - 1
                 break
