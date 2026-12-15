@@ -1,0 +1,4 @@
+﻿escenario,csp_factible,csp_blandas,csp_tiempo_s,csp_nodos,ag_semillas,ag_tasa_factible_pct,ag_mediana_tiempo_s,ag_mediana_blandas_factibles,ag_mediana_evaluaciones
+A,True,14,0.004547,8,10,100.0,0.146926,1.0,10050.0
+B,True,14,0.002106,8,10,100.0,0.125577,1.0,10050.0
+C,False,,7.8e-05,1,10,0.0,0.20251,,10050.0
