@@ -70,14 +70,11 @@ class HorariosCSP:
         TODO EJ1B: corrige la comparación entre horarios (conflicto).
         TODO EJ1C: corrige qué devuelve la función ante un conflicto.
         """
-        # TODO EJ1A
-        if franja in self.dominios[examen]:
+        if franja not in self.dominios[examen]:
             return False
         for otro in self.conflictos[examen]:
-            # TODO EJ1B
-            if otro in asignacion and asignacion[otro] != franja:
-                # TODO EJ1C
-                return True
+            if otro in asignacion and asignacion[otro] == franja:
+                return False
         return True
     #-- fin EJ1 --#
 
@@ -94,10 +91,22 @@ class HorariosCSP:
         TODO EJ2A: incluir exclusivamente exámenes NO asignados.
         TODO EJ2B: elegir mediante mínimo de franjas legales (y desempate).
         """
-        # TODO EJ2A
-        pendientes = list(self.examenes)
-        # TODO EJ2B
-        return pendientes[0]
+         
+        pendientes = []
+        for asinaturas in self.examenes:
+            if asinaturas not in asignacion:
+                pendientes.append(asinaturas)
+            
+        mejor = None
+
+        for ex in pendientes:
+            actual = (len(self.legales(ex, asignacion, dominios)), ex)
+            if mejor is None:
+                mejor = actual
+            else:
+                mejor = min(mejor, actual)
+
+        return mejor[1]
     #-- fin EJ2 --#
 
     #-- ini EJ3 --#
@@ -115,15 +124,16 @@ class HorariosCSP:
         TODO EJ3B: eliminar la franja recién asignada del vecino pendiente.
         TODO EJ3C: detectar un dominio pendiente vacío.
         """
-        # TODO EJ3A
-        nuevos = dominios
+        nuevos = self.copiar_dominios(dominios)
         nuevos[examen] = [franja]
         for otro in self.conflictos[examen]:
             if otro not in asignacion:
-                # TODO EJ3B
-                nuevos[otro] = nuevos[otro]
-                # TODO EJ3C
-                if False:
+                lista_nueva = []
+                for f in nuevos[otro]:  
+                    if f != franja:       
+                        lista_nueva.append(f)  
+                nuevos[otro] = lista_nueva 
+                if not nuevos[otro]:
                     return None
         return nuevos
     #-- fin EJ3 --#
@@ -148,7 +158,7 @@ class HorariosCSP:
             dominios = self.copiar_dominios(self.dominios)
 
         # TODO EJ4A
-        if len(asignacion) == 0 and False:
+        if len(asignacion) == len(self.examenes):
             return asignacion.copy()
 
         examen = self.seleccionar_mvr(asignacion, dominios)
@@ -158,10 +168,8 @@ class HorariosCSP:
             nuevos = self.forward_checking(examen, franja, siguiente, dominios)
             if nuevos is None:
                 continue
-            # TODO EJ4B
-            resultado = None
-            # TODO EJ4C
-            if False:
+            resultado = self.backtracking(siguiente,nuevos)
+            if resultado is not None:
                 return resultado
         return None
     #-- fin EJ4 --#
