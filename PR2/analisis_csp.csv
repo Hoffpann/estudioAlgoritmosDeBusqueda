@@ -1,7 +1,0 @@
-﻿escenario,variante,factible,blandas,mediana_tiempo_ms,nodos,intentos,retrocesos,podas_fc,semana
-A,MRV+FC,1,14,3.7037,8,7,0,18,A-B A-B A-B C-D A-B A-B C-D
-B,MRV+FC,1,14,1.8275,8,7,0,8,B-C A-C A-B A-B B-C A-C C-D
-C,MRV+FC,0,,0.0591,1,15,15,0,Sin solución
-A,MRV+FC+LCV,1,14,51.0916,8,7,0,0,A-B A-B C-D A-B A-B C-D A-B
-B,MRV+FC+LCV,1,13,24.1974,8,7,0,0,B-C A-C A-B B-C A-D A-B C-D
-C,MRV+FC+LCV,0,,10.4367,1,15,15,0,Sin solución
